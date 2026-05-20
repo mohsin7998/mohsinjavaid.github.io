@@ -4,172 +4,666 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohsin Javaid | Senior Software Engineer</title>
-
-://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: #333; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-header {
-  background: linear-gradient(135deg, #4f46e5, #3b82f6);
-  color: white;
-  padding: 60px 20px;
-  text-align: center;
-}
+  :root {
+    --bg: #0d0d0f;
+    --surface: #141416;
+    --surface2: #1c1c1f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --muted: #7a7875;
+    --accent: #c8a96e;
+    --accent2: #8fb8a0;
+    --red: #c4614a;
+    --ff-display: 'DM Serif Display', serif;
+    --ff-body: 'Instrument Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
 
-header h1 { font-size: 2.5rem; }
-header p { margin-top: 10px; }
+  html { scroll-behavior: smooth; }
 
-nav {
-  position: sticky;
-  top: 0;
-  background: white;
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-  text-align: center;
-}
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-nav a {
-  margin: 0 10px;
-  text-decoration: none;
-  color: #4f46e5;
-  font-weight: 500;
-}
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(13,13,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--ff-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
 
-section {
-  padding: 40px 20px;
-  max-width: 1000px;
-  margin: auto;
-}
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 3rem;
+    padding-top: 80px;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(ellipse, rgba(200,169,110,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-title {
+    font-size: 15px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1.8rem;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(240,237,232,0.7);
+    max-width: 440px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.75rem;
+    background: var(--accent);
+    color: #0d0d0f;
+    font-family: var(--ff-body);
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.75rem;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--ff-body);
+    font-size: 14px;
+    font-weight: 500;
+    border: 0.5px solid var(--border2);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .btn-ghost:hover { border-color: var(--muted); background: rgba(255,255,255,0.03); }
 
-h2 {
-  margin-bottom: 15px;
-  color: #4f46e5;
-}
+  /* HERO STATS */
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 1.5rem 1.75rem;
+    position: relative;
+    transition: border-color 0.25s;
+  }
+  .stat-card:hover { border-color: var(--border2); }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .stat-card:hover::before { opacity: 1; }
+  .stat-num {
+    font-family: var(--ff-display);
+    font-size: 2.8rem;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
 
-.card {
-  background: #f9fafb;
-  padding: 15px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-}
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+  .section-tag {
+    font-family: var(--ff-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
 
-.skills span {
-  display: inline-block;
-  background: #e0e7ff;
-  color: #3730a3;
-  padding: 6px 10px;
-  margin: 5px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
+  /* SECTIONS */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-heading {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 3.5rem;
+    max-width: 480px;
+  }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #111;
-  color: white;
-}
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+  }
+  .skill-item {
+    background: var(--bg);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .skill-item:hover { background: var(--surface); }
+  .skill-dot {
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .skill-name { font-size: 14px; color: var(--text); }
+  .skill-cat { font-size: 11px; color: var(--muted); margin-top: 1px; font-family: var(--ff-mono); }
 
-@media(max-width:600px){
-  header h1 { font-size: 2rem; }
-}
+  /* EXPERIENCE TIMELINE */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-top: 0.5px solid var(--border);
+    position: relative;
+    transition: all 0.2s;
+  }
+  .timeline-item:last-child { border-bottom: 0.5px solid var(--border); }
+  .timeline-left { position: relative; }
+  .tl-year {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .tl-company {
+    font-family: var(--ff-display);
+    font-size: 1.2rem;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .tl-badge {
+    display: inline-block;
+    font-family: var(--ff-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    border: 0.5px solid rgba(200,169,110,0.3);
+    padding: 2px 8px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .tl-role {
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .tl-bullets li {
+    font-size: 14px;
+    color: rgba(240,237,232,0.65);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .tl-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 12px;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .edu-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: var(--border2); }
+  .edu-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+  }
+  .edu-degree {
+    font-family: var(--ff-display);
+    font-size: 1.25rem;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .edu-school {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .edu-year {
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-intro {
+    font-size: 15px;
+    color: rgba(240,237,232,0.65);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--border2); }
+  .contact-link-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(200,169,110,0.08);
+    color: var(--accent);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .contact-link-label { font-size: 11px; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--ff-mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* FADE IN ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  /* GRID BACKGROUNDS  */
+  .bg-grid {
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; min-height: auto; }
+    .hero-stats { flex-direction: row; overflow-x: auto; }
+    .stat-card { min-width: 160px; }
+    section { padding: 4rem 1.5rem; }
+    .edu-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 1rem; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
 </style>
 </head>
-
 <body>
 
-<header>
-  <h1>Mohsin Javaid</h1>
-  <p>Senior Software Engineer | Java | SAP Commerce Cloud</p>
-  <p>📍 Pakistan | 📧 engr.mohsin.javaid@gmail.com</p>
-</header>
-
+<!-- NAV -->
 <nav>
-  #aboutAbout</a>
-  skills">Skills</a>
-  #experienceExperience</a>
-  education">Education</a>
-  #contact
+  <a class="nav-logo" href="#">MJ.DEV</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>
-    Results-driven Senior Software Engineer with 11+ years of experience in Java development
-    and SAP Commerce Cloud. Strong background in banking, financial services, and e-commerce.
-    Proven ability to design, develop, and optimize enterprise-level applications.
-  </p>
-</section>
+<!-- HERO -->
+<div class="hero bg-grid" id="about">
+  <div>
+    <div class="hero-eyebrow fade-up">Senior Software Engineer</div>
+    <h1 class="hero-name fade-up delay-1">Mohsin <em>Javaid</em></h1>
+    <p class="hero-title fade-up delay-2">Java · SAP Commerce Cloud · Enterprise Systems</p>
+    <p class="hero-desc fade-up delay-3">
+      Results-driven engineer with 11+ years building and scaling enterprise-level applications in banking, financial services, and e-commerce — from middleware systems to SAP Commerce integrations.
+    </p>
+    <div class="hero-cta fade-up delay-4">
+      <a class="btn-primary" href="#experience">View Experience ↓</a>
+      <a class="btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats fade-up delay-3">
+    <div class="stat-card">
+      <div class="stat-num">11<span>+</span></div>
+      <div class="stat-label">Years of professional experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Industries — banking, fintech, e-commerce</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">M.Sc</div>
+      <div class="stat-label">Electronics Engineering, Manchester Metropolitan</div>
+    </div>
+  </div>
+</div>
 
+<!-- SKILLS -->
 <section id="skills">
-  <h2>Skills</h2>
-  <div class="skills">
-    <span>Java</span><span>Spring Boot</span><span>Spring MVC</span>
-    <span>SAP Commerce Cloud</span><span>Hibernate</span><span>J2EE</span>
-    <span>REST/SOAP</span><span>Oracle</span><span>MySQL</span>
-    <span>PostgreSQL</span><span>Git</span><span>Docker</span>
+  <div class="section-divider"><span class="section-tag">02 / Skills</span></div>
+  <h2 class="section-heading">Technical Stack</h2>
+  <p class="section-sub">Core technologies and platforms built over a decade of enterprise development.</p>
+
+  <div class="skills-grid">
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Java</div><div class="skill-cat">Core Platform</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Spring Boot</div><div class="skill-cat">Framework</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Spring MVC</div><div class="skill-cat">Framework</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">SAP Commerce Cloud</div><div class="skill-cat">Platform</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Hibernate</div><div class="skill-cat">ORM</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">J2EE</div><div class="skill-cat">Enterprise Java</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">REST / SOAP</div><div class="skill-cat">APIs & Integration</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Oracle</div><div class="skill-cat">Database</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">MySQL</div><div class="skill-cat">Database</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">PostgreSQL</div><div class="skill-cat">Database</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Docker</div><div class="skill-cat">DevOps</div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-dot"></div>
+      <div><div class="skill-name">Git</div><div class="skill-cat">Version Control</div></div>
+    </div>
   </div>
 </section>
 
+<!-- EXPERIENCE -->
 <section id="experience">
-  <h2>Experience</h2>
+  <div class="section-divider"><span class="section-tag">03 / Experience</span></div>
+  <h2 class="section-heading">Career History</h2>
+  <p class="section-sub">Over a decade building systems that matter — from microfinance to enterprise commerce.</p>
 
-  <div class="card">
-    <h3>Royal Cyber LLC</h3>
-    <p><strong>Senior Software Engineer (2022 – 2025)</strong></p>
-    <ul>
-      <li>Implemented and customized SAP Commerce Cloud solutions</li>
-      <li>Optimized performance using caching and database tuning</li>
-      <li>Integrated payment gateways, CRM, and third-party systems</li>
-    </ul>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-year">2022 — 2025</div>
+        <div class="tl-company">Royal Cyber LLC</div>
+        <div class="tl-badge">Current</div>
+      </div>
+      <div>
+        <div class="tl-role">Senior Software Engineer</div>
+        <ul class="tl-bullets">
+          <li>Implemented and customized SAP Commerce Cloud solutions for enterprise retail clients</li>
+          <li>Optimized application performance through advanced caching strategies and database tuning</li>
+          <li>Architected integrations with payment gateways, CRM systems, and third-party services</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-year">2021 — 2022</div>
+        <div class="tl-company">PRAL</div>
+      </div>
+      <div>
+        <div class="tl-role">Senior Software Engineer</div>
+        <ul class="tl-bullets">
+          <li>Developed responsive UI components using PrimeFaces for government-facing applications</li>
+          <li>Built scalable REST integrations using Spring Boot for internal systems</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="tl-year">2014 — 2021</div>
+        <div class="tl-company">HBL Microfinance Bank</div>
+      </div>
+      <div>
+        <div class="tl-role">Principal Software Engineer</div>
+        <ul class="tl-bullets">
+          <li>Built robust banking integrations using REST and SOAP APIs for core financial systems</li>
+          <li>Automated data gathering pipelines using Java-based scraping and processing tools</li>
+          <li>Developed ETL pipelines and middleware systems supporting critical banking operations</li>
+        </ul>
+      </div>
+    </div>
   </div>
-
-  <div class="card">
-    <h3>PRAL</h3>
-    <p><strong>Senior Software Engineer (2021 – 2022)</strong></p>
-    <ul>
-      <li>Developed screens using PrimeFaces</li>
-      <li>Built REST integrations using Spring Boot</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h3>HBL Microfinance Bank</h3>
-    <p><strong>Principal Software Engineer (2014 – 2021)</strong></p>
-    <ul>
-      <li>Built banking integrations using REST/SOAP APIs</li>
-      <li>Automated data gathering using Java scraping tools</li>
-      <li>Developed ETL tools and middleware systems</li>
-    </ul>
-  </div>
-
 </section>
 
+<!-- EDUCATION -->
 <section id="education">
-  <h2>Education</h2>
+  <div class="section-divider"><span class="section-tag">04 / Education</span></div>
+  <h2 class="section-heading">Academic Background</h2>
+  <p class="section-sub">Engineering foundations from two continents.</p>
 
-  <div class="card">
-    <h3>M.Sc Electronics Engineering</h3>
-    <p>Manchester Metropolitan University, UK (2011–2012)</p>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">M.Sc Electronics Engineering</div>
+      <div class="edu-school">Manchester Metropolitan University, United Kingdom</div>
+      <div class="edu-year">2011 – 2012</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">B.Sc Computer System Engineering</div>
+      <div class="edu-school">UET Peshawar, Pakistan</div>
+      <div class="edu-year">2005 – 2009</div>
+    </div>
   </div>
-
-  <div class="card">
-    <h3>B.Sc Computer System Engineering</h3>
-    <p>UET Peshawar, Pakistan (2005–2009)</p>
-  </div>
-
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
-  <h2>Contact</h2>
-  <p>Email: engr.mohsin.javaid@gmail.com</p>
-  <p>Phone: +92 334 9227 994</p>
+  <div class="section-divider"><span class="section-tag">05 / Contact</span></div>
+  <h2 class="section-heading">Get in Touch</h2>
+
+  <div class="contact-wrap">
+    <div>
+      <p class="contact-intro">
+        Open to senior engineering roles and consulting opportunities in enterprise Java, SAP Commerce Cloud, and fintech systems. Based in Pakistan, available for remote engagements globally.
+      </p>
+      <a class="btn-primary" href="mailto:engr.mohsin.javaid@gmail.com">Send an Email →</a>
+    </div>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:engr.mohsin.javaid@gmail.com">
+        <div class="contact-link-icon">✉</div>
+        <div>
+          <div>engr.mohsin.javaid@gmail.com</div>
+          <div class="contact-link-label">Email</div>
+        </div>
+      </a>
+      <a class="contact-link" href="tel:+923349227994">
+        <div class="contact-link-icon">☎</div>
+        <div>
+          <div>+92 334 922 7994</div>
+          <div class="contact-link-label">Phone · Pakistan</div>
+        </div>
+      </a>
+    </div>
+  </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-  <p>© 2026 Mohsin Javaid</p>
+  <span>© 2026 Mohsin Javaid</span>
+  <span>Senior Software Engineer · Pakistan</span>
 </footer>
 
 </body>
