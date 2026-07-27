@@ -1,670 +1,615 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mohsin Javaid | Senior Software Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohsin Javaid | Senior Software Engineer & Java Architect</title>
+  
+  <!-- SEO & OpenGraph Meta Tags -->
+  <meta name="description" content="Portfolio of Mohsin Javaid — Senior Software Engineer with 11+ years of experience specializing in Java, Spring Boot, SAP Commerce Cloud, and Enterprise Banking Systems.">
+  <meta name="keywords" content="Mohsin Javaid, Senior Software Engineer, Java Developer, SAP Commerce Cloud, Spring Boot, Microservices, Core Banking, Royal Cyber, Enterprise Systems, Pakistan Software Engineer">
+  <meta name="author" content="Mohsin Javaid">
+  <meta property="og:title" content="Mohsin Javaid | Senior Software Engineer & Java Architect">
+  <meta property="og:description" content="Senior Software Engineer with 11+ years experience building enterprise solutions in banking, fintech, and e-commerce.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mohsin7998.github.io/mohsinjavaid.github.io/">
 
-  :root {
-    --bg: #0d0d0f;
-    --surface: #141416;
-    --surface2: #1c1c1f;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #f0ede8;
-    --muted: #7a7875;
-    --accent: #c8a96e;
-    --accent2: #8fb8a0;
-    --red: #c4614a;
-    --ff-display: 'DM Serif Display', serif;
-    --ff-body: 'Instrument Sans', sans-serif;
-    --ff-mono: 'DM Mono', monospace;
-  }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  html { scroll-behavior: smooth; }
+  <link rel="stylesheet" href="styles.css">
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--ff-body);
-    font-size: 16px;
-    line-height: 1.7;
-    min-height: 100vh;
-    overflow-x: hidden;
+  <!-- JSON-LD Structured Data for Google Indexing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohsin Javaid",
+    "jobTitle": "Senior Software Engineer",
+    "email": "mailto:engr.mohsin.javaid@gmail.com",
+    "telephone": "+923349227994",
+    "url": "https://mohsin7998.github.io/mohsinjavaid.github.io/",
+    "sameAs": [
+      "https://github.com/mohsin7998"
+    ],
+    "knowsAbout": [
+      "Java",
+      "Spring Boot",
+      "SAP Commerce Cloud",
+      "Hibernate",
+      "REST APIs",
+      "Microservices",
+      "Banking Middleware"
+    ],
+    "alumniOf": [
+      {
+        "@type": "EducationalOrganization",
+        "name": "Manchester Metropolitan University"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "name": "UET Peshawar"
+      }
+    ]
   }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem 3rem;
-    background: rgba(13,13,15,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 0.5px solid var(--border);
-  }
-  .nav-logo {
-    font-family: var(--ff-mono);
-    font-size: 13px;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
-  .nav-links a {
-    font-size: 13px;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.03em;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    padding: 0 3rem;
-    padding-top: 80px;
-    gap: 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -20%; right: -10%;
-    width: 600px; height: 600px;
-    background: radial-gradient(ellipse, rgba(200,169,110,0.06) 0%, transparent 65%);
-    pointer-events: none;
-  }
-  .hero-eyebrow {
-    font-family: var(--ff-mono);
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 1.2rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 32px; height: 1px;
-    background: var(--accent);
-  }
-  .hero-name {
-    font-family: var(--ff-display);
-    font-size: clamp(3rem, 5.5vw, 5rem);
-    line-height: 1.05;
-    color: var(--text);
-    margin-bottom: 0.5rem;
-  }
-  .hero-name em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .hero-title {
-    font-size: 15px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-weight: 500;
-    margin-bottom: 1.8rem;
-  }
-  .hero-desc {
-    font-size: 16px;
-    color: rgba(240,237,232,0.7);
-    max-width: 440px;
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-  }
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-  }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0.75rem 1.75rem;
-    background: var(--accent);
-    color: #0d0d0f;
-    font-family: var(--ff-body);
-    font-size: 14px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.15s;
-    letter-spacing: 0.02em;
-  }
-  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0.75rem 1.75rem;
-    background: transparent;
-    color: var(--text);
-    font-family: var(--ff-body);
-    font-size: 14px;
-    font-weight: 500;
-    border: 0.5px solid var(--border2);
-    cursor: pointer;
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
-    letter-spacing: 0.02em;
-  }
-  .btn-ghost:hover { border-color: var(--muted); background: rgba(255,255,255,0.03); }
-
-  /* HERO STATS */
-  .hero-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .stat-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    padding: 1.5rem 1.75rem;
-    position: relative;
-    transition: border-color 0.25s;
-  }
-  .stat-card:hover { border-color: var(--border2); }
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--accent);
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-  .stat-card:hover::before { opacity: 1; }
-  .stat-num {
-    font-family: var(--ff-display);
-    font-size: 2.8rem;
-    color: var(--text);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-num span { color: var(--accent); }
-  .stat-label { font-size: 13px; color: var(--muted); letter-spacing: 0.03em; }
-
-  /* DIVIDER */
-  .section-divider {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-  }
-  .section-divider::after {
-    content: '';
-    flex: 1;
-    height: 0.5px;
-    background: var(--border);
-  }
-  .section-tag {
-    font-family: var(--ff-mono);
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  /* SECTIONS */
-  section {
-    padding: 7rem 3rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .section-heading {
-    font-family: var(--ff-display);
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    color: var(--text);
-    line-height: 1.1;
-    margin-bottom: 0.5rem;
-  }
-  .section-sub {
-    font-size: 15px;
-    color: var(--muted);
-    margin-bottom: 3.5rem;
-    max-width: 480px;
-  }
-
-  /* SKILLS GRID */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1px;
-    background: var(--border);
-    border: 0.5px solid var(--border);
-  }
-  .skill-item {
-    background: var(--bg);
-    padding: 1.25rem 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: background 0.2s;
-    cursor: default;
-  }
-  .skill-item:hover { background: var(--surface); }
-  .skill-dot {
-    width: 6px; height: 6px;
-    background: var(--accent2);
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .skill-name { font-size: 14px; color: var(--text); }
-  .skill-cat { font-size: 11px; color: var(--muted); margin-top: 1px; font-family: var(--ff-mono); }
-
-  /* EXPERIENCE TIMELINE */
-  .timeline { display: flex; flex-direction: column; gap: 0; }
-  .timeline-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 3rem;
-    padding: 2.5rem 0;
-    border-top: 0.5px solid var(--border);
-    position: relative;
-    transition: all 0.2s;
-  }
-  .timeline-item:last-child { border-bottom: 0.5px solid var(--border); }
-  .timeline-left { position: relative; }
-  .tl-year {
-    font-family: var(--ff-mono);
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-  }
-  .tl-company {
-    font-family: var(--ff-display);
-    font-size: 1.2rem;
-    color: var(--text);
-    line-height: 1.2;
-    margin-bottom: 2px;
-  }
-  .tl-badge {
-    display: inline-block;
-    font-family: var(--ff-mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--accent);
-    border: 0.5px solid rgba(200,169,110,0.3);
-    padding: 2px 8px;
-    text-transform: uppercase;
-    margin-top: 8px;
-  }
-  .tl-role {
-    font-size: 15px;
-    color: var(--accent);
-    font-weight: 500;
-    margin-bottom: 1rem;
-  }
-  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .tl-bullets li {
-    font-size: 14px;
-    color: rgba(240,237,232,0.65);
-    padding-left: 16px;
-    position: relative;
-    line-height: 1.6;
-  }
-  .tl-bullets li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--accent2);
-    font-size: 12px;
-  }
-
-  /* EDUCATION */
-  .edu-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
-  .edu-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    padding: 2rem;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-  .edu-card:hover { border-color: var(--border2); }
-  .edu-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; right: 0;
-    width: 80px; height: 80px;
-    background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
-  }
-  .edu-degree {
-    font-family: var(--ff-display);
-    font-size: 1.25rem;
-    color: var(--text);
-    line-height: 1.3;
-    margin-bottom: 6px;
-  }
-  .edu-school {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 4px;
-  }
-  .edu-year {
-    font-family: var(--ff-mono);
-    font-size: 12px;
-    color: var(--accent);
-    letter-spacing: 0.06em;
-  }
-
-  /* CONTACT */
-  .contact-wrap {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-  .contact-intro {
-    font-size: 15px;
-    color: rgba(240,237,232,0.65);
-    line-height: 1.8;
-    margin-bottom: 2rem;
-  }
-  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-  .contact-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: var(--text);
-    text-decoration: none;
-    padding: 1rem 1.25rem;
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    transition: border-color 0.2s;
-  }
-  .contact-link:hover { border-color: var(--border2); }
-  .contact-link-icon {
-    width: 32px; height: 32px;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(200,169,110,0.08);
-    color: var(--accent);
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .contact-link-label { font-size: 11px; color: var(--muted); }
-
-  /* FOOTER */
-  footer {
-    border-top: 0.5px solid var(--border);
-    padding: 2rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: var(--ff-mono);
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-  }
-
-  /* FADE IN ANIMATION */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .fade-up { animation: fadeUp 0.7s ease both; }
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.2s; }
-  .delay-3 { animation-delay: 0.35s; }
-  .delay-4 { animation-delay: 0.5s; }
-
-  /* GRID BACKGROUNDS  */
-  .bg-grid {
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-
-  @media (max-width: 768px) {
-    nav { padding: 1rem 1.5rem; }
-    .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; min-height: auto; }
-    .hero-stats { flex-direction: row; overflow-x: auto; }
-    .stat-card { min-width: 160px; }
-    section { padding: 4rem 1.5rem; }
-    .edu-grid, .contact-wrap { grid-template-columns: 1fr; }
-    .timeline-item { grid-template-columns: 1fr; gap: 1rem; }
-    .nav-links { display: none; }
-    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
-  }
-</style>
+  </script>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">MJ.DEV</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
+  <!-- Ambient Glowing Background Canvas -->
+  <div class="glow-bg"></div>
+  <div class="grid-overlay"></div>
 
-<!-- HERO -->
-<div class="hero bg-grid" id="about">
-  <div>
-    <div class="hero-eyebrow fade-up">Senior Software Engineer</div>
-    <h1 class="hero-name fade-up delay-1">Mohsin <em>Javaid</em></h1>
-    <p class="hero-title fade-up delay-2">Java · SAP Commerce Cloud · Enterprise Systems</p>
-    <p class="hero-desc fade-up delay-3">
-      Results-driven engineer with 11+ years building and scaling enterprise-level applications in banking, financial services, and e-commerce — from middleware systems to SAP Commerce integrations.
-    </p>
-    <div class="hero-cta fade-up delay-4">
-      <a class="btn-primary" href="#experience">View Experience ↓</a>
-      <a class="btn-ghost" href="#contact">Get in Touch</a>
-    </div>
-  </div>
-  <div class="hero-stats fade-up delay-3">
-    <div class="stat-card">
-      <div class="stat-num">11<span>+</span></div>
-      <div class="stat-label">Years of professional experience</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">3</div>
-      <div class="stat-label">Industries — banking, fintech, e-commerce</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">M.Sc</div>
-      <div class="stat-label">Electronics Engineering, Manchester Metropolitan</div>
-    </div>
-  </div>
-</div>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-divider"><span class="section-tag">02 / Skills</span></div>
-  <h2 class="section-heading">Technical Stack</h2>
-  <p class="section-sub">Core technologies and platforms built over a decade of enterprise development.</p>
-
-  <div class="skills-grid">
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Java</div><div class="skill-cat">Core Platform</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Spring Boot</div><div class="skill-cat">Framework</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Spring MVC</div><div class="skill-cat">Framework</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">SAP Commerce Cloud</div><div class="skill-cat">Platform</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Hibernate</div><div class="skill-cat">ORM</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">J2EE</div><div class="skill-cat">Enterprise Java</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">REST / SOAP</div><div class="skill-cat">APIs & Integration</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Oracle</div><div class="skill-cat">Database</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">MySQL</div><div class="skill-cat">Database</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">PostgreSQL</div><div class="skill-cat">Database</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Docker</div><div class="skill-cat">DevOps</div></div>
-    </div>
-    <div class="skill-item">
-      <div class="skill-dot"></div>
-      <div><div class="skill-name">Git</div><div class="skill-cat">Version Control</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-divider"><span class="section-tag">03 / Experience</span></div>
-  <h2 class="section-heading">Career History</h2>
-  <p class="section-sub">Over a decade building systems that matter — from microfinance to enterprise commerce.</p>
-
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="tl-year">2022 — 2025</div>
-        <div class="tl-company">Royal Cyber LLC</div>
-        <div class="tl-badge">Current</div>
-      </div>
-      <div>
-        <div class="tl-role">Senior Software Engineer</div>
-        <ul class="tl-bullets">
-          <li>Implemented and customized SAP Commerce Cloud solutions for enterprise retail clients</li>
-          <li>Optimized application performance through advanced caching strategies and database tuning</li>
-          <li>Architected integrations with payment gateways, CRM systems, and third-party services</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="tl-year">2021 — 2022</div>
-        <div class="tl-company">PRAL</div>
-      </div>
-      <div>
-        <div class="tl-role">Senior Software Engineer</div>
-        <ul class="tl-bullets">
-          <li>Developed responsive UI components using PrimeFaces for government-facing applications</li>
-          <li>Built scalable REST integrations using Spring Boot for internal systems</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="tl-year">2014 — 2021</div>
-        <div class="tl-company">HBL Microfinance Bank</div>
-      </div>
-      <div>
-        <div class="tl-role">Principal Software Engineer</div>
-        <ul class="tl-bullets">
-          <li>Built robust banking integrations using REST and SOAP APIs for core financial systems</li>
-          <li>Automated data gathering pipelines using Java-based scraping and processing tools</li>
-          <li>Developed ETL pipelines and middleware systems supporting critical banking operations</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-  <div class="section-divider"><span class="section-tag">04 / Education</span></div>
-  <h2 class="section-heading">Academic Background</h2>
-  <p class="section-sub">Engineering foundations from two continents.</p>
-
-  <div class="edu-grid">
-    <div class="edu-card">
-      <div class="edu-degree">M.Sc Electronics Engineering</div>
-      <div class="edu-school">Manchester Metropolitan University, United Kingdom</div>
-      <div class="edu-year">2011 – 2012</div>
-    </div>
-    <div class="edu-card">
-      <div class="edu-degree">B.Sc Computer System Engineering</div>
-      <div class="edu-school">UET Peshawar, Pakistan</div>
-      <div class="edu-year">2005 – 2009</div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-divider"><span class="section-tag">05 / Contact</span></div>
-  <h2 class="section-heading">Get in Touch</h2>
-
-  <div class="contact-wrap">
-    <div>
-      <p class="contact-intro">
-        Open to senior engineering roles and consulting opportunities in enterprise Java, SAP Commerce Cloud, and fintech systems. Based in Pakistan, available for remote engagements globally.
-      </p>
-      <a class="btn-primary" href="mailto:engr.mohsin.javaid@gmail.com">Send an Email →</a>
-    </div>
-    <div class="contact-links">
-      <a class="contact-link" href="mailto:engr.mohsin.javaid@gmail.com">
-        <div class="contact-link-icon">✉</div>
-        <div>
-          <div>engr.mohsin.javaid@gmail.com</div>
-          <div class="contact-link-label">Email</div>
-        </div>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-accent">&lt;</span>MJ<span class="logo-accent">/&gt;</span>
+        <span class="logo-sub">.DEV</span>
       </a>
-      <a class="contact-link" href="tel:+923349227994">
-        <div class="contact-link-icon">☎</div>
-        <div>
-          <div>+92 334 922 7994</div>
-          <div class="contact-link-label">Phone · Pakistan</div>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Architecture</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="terminal-toggle-btn" id="terminalToggleBtn" title="Toggle CLI Terminal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <span>CLI</span>
+        </button>
+        <a href="mailto:engr.mohsin.javaid@gmail.com" class="btn btn-sm btn-primary">Get In Touch</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section" id="about">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Available for Global Senior & Lead Engagements</span>
         </div>
-      </a>
+
+        <div class="hero-eyebrow">Mohsin Javaid</div>
+        <h1 class="hero-title">
+          Architecting High-Scale <br>
+          <span class="gold-gradient">Enterprise Systems</span>
+        </h1>
+        
+        <div class="hero-roles">
+          <span class="role-badge">Senior Software Engineer</span>
+          <span class="role-divider">•</span>
+          <span class="role-badge">Java Specialist</span>
+          <span class="role-divider">•</span>
+          <span class="role-badge">SAP Commerce Cloud</span>
+        </div>
+
+        <p class="hero-bio">
+          Results-driven engineer with <strong>11+ years of expertise</strong> designing, scaling, and optimizing enterprise applications across <strong>Banking, Fintech, and Omnichannel E-Commerce</strong>. Skilled in backend architecture, Spring ecosystem, payment integrations, and high-throughput middleware.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#experience" class="btn btn-lg btn-primary">
+            <span>Explore Experience</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+          <a href="#contact" class="btn btn-lg btn-secondary">
+            <span>Contact Mohsin</span>
+          </a>
+          <button class="btn btn-lg btn-outline" id="copyEmailBtnHero">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>Copy Email</span>
+          </button>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <div class="metric-val">11<span>+</span></div>
+            <div class="metric-label">Years Experience</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3<span> Domains</span></div>
+            <div class="metric-label">Fintech, E-Commerce, Tax</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">M.Sc</div>
+            <div class="metric-label">Electronics Eng (UK)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual / Interactive CLI Terminal -->
+      <div class="hero-visual">
+        <div class="cli-window" id="cliWindow">
+          <div class="cli-header">
+            <div class="cli-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="cli-title">bash — mohsin@engineer-workstation:~</div>
+            <div class="cli-actions">
+              <span class="cli-tag">interactive cli</span>
+            </div>
+          </div>
+          <div class="cli-body" id="cliOutput">
+            <div class="cli-line comment"># Welcome to Mohsin Javaid's Interactive Terminal v2.4</div>
+            <div class="cli-line comment"># Type 'help' or click quick actions below</div>
+            <div class="cli-line info">Initialised Java 21 / Spring Boot 3.x / SAP Hybris context...</div>
+            <div class="cli-line prompt-line">
+              <span class="prompt-user">guest@mj-dev</span>:<span class="prompt-path">~</span>$ <span class="command-text">sys-info</span>
+            </div>
+            <div class="cli-response">
+              <div class="response-row"><span class="key">NAME:</span> Mohsin Javaid</div>
+              <div class="response-row"><span class="key">ROLE:</span> Senior Software Engineer</div>
+              <div class="response-row"><span class="key">SPECIALTY:</span> Java, SAP Commerce Cloud, Core Banking</div>
+              <div class="response-row"><span class="key">DEGREE:</span> M.Sc Electronics Engineering (MMU, UK)</div>
+              <div class="response-row"><span class="key">STATUS:</span> <span class="status-online">● Available for Hire</span></div>
+            </div>
+          </div>
+          <div class="cli-input-bar">
+            <span class="prompt-user">guest@mj-dev</span>:<span class="prompt-path">~</span>$&nbsp;
+            <input type="text" id="cliInput" placeholder="Type 'help', 'skills', 'experience'..." autocomplete="off">
+          </div>
+          <div class="cli-quick-buttons">
+            <button onclick="runCliCmd('skills')">skills</button>
+            <button onclick="runCliCmd('experience')">experience</button>
+            <button onclick="runCliCmd('architecture')">architecture</button>
+            <button onclick="runCliCmd('contact')">contact</button>
+            <button onclick="runCliCmd('clear')">clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Technical Stack Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-tag">02 / Technical Expertise</div>
+      <h2 class="section-title">Core Architecture & Tech Stack</h2>
+      <p class="section-subtitle">Over a decade mastering enterprise backend development, integration patterns, and cloud platforms.</p>
+
+      <!-- Skill Filter Tabs -->
+      <div class="skill-tabs">
+        <button class="tab-btn active" data-filter="all">All Skills</button>
+        <button class="tab-btn" data-filter="backend">Java & Frameworks</button>
+        <button class="tab-btn" data-filter="ecommerce">SAP Commerce Cloud</button>
+        <button class="tab-btn" data-filter="database">Databases & APIs</button>
+        <button class="tab-btn" data-filter="devops">DevOps & Tooling</button>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <!-- Java -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-icon java-icon">☕</div>
+            <span class="skill-level">Expert</span>
+          </div>
+          <h3 class="skill-title">Java / J2EE</h3>
+          <p class="skill-desc">Enterprise Java development, object-oriented design, multithreading, concurrency, memory management, and stream APIs.</p>
+          <div class="skill-tags">
+            <span>Java 17/21</span>
+            <span>OOP</span>
+            <span>Multithreading</span>
+          </div>
+        </div>
+
+        <!-- Spring Boot -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-icon spring-icon">🌱</div>
+            <span class="skill-level">Expert</span>
+          </div>
+          <h3 class="skill-title">Spring Boot & MVC</h3>
+          <p class="skill-desc">Building resilient microservices, Dependency Injection, Spring Security, Data JPA, and RESTful web service integrations.</p>
+          <div class="skill-tags">
+            <span>Microservices</span>
+            <span>REST API</span>
+            <span>Spring Security</span>
+          </div>
+        </div>
+
+        <!-- SAP Commerce Cloud -->
+        <div class="skill-card" data-category="ecommerce">
+          <div class="skill-header">
+            <div class="skill-icon sap-icon">🛍️</div>
+            <span class="skill-level">Advanced</span>
+          </div>
+          <h3 class="skill-title">SAP Commerce Cloud (Hybris)</h3>
+          <p class="skill-desc">Custom extensions, Impex data imports, Backoffice customization, Solr search integration, and payment gateway hookups.</p>
+          <div class="skill-tags">
+            <span>Hybris Core</span>
+            <span>Impex</span>
+            <span>Backoffice</span>
+            <span>Solr</span>
+          </div>
+        </div>
+
+        <!-- Hibernate / ORM -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-icon orm-icon">⚡</div>
+            <span class="skill-level">Expert</span>
+          </div>
+          <h3 class="skill-title">Hibernate / JPA</h3>
+          <p class="skill-desc">Database persistence, entity mapping, query optimization, lazy loading management, and high-performance transaction handling.</p>
+          <div class="skill-tags">
+            <span>JPA</span>
+            <span>HQL</span>
+            <span>Query Tuning</span>
+          </div>
+        </div>
+
+        <!-- REST & SOAP APIs -->
+        <div class="skill-card" data-category="database">
+          <div class="skill-header">
+            <div class="skill-icon api-icon">🔄</div>
+            <span class="skill-level">Expert</span>
+          </div>
+          <h3 class="skill-title">REST / SOAP Integration</h3>
+          <p class="skill-desc">Architecting robust enterprise middleware, API gateways, banking web services, XML/JSON parsers, and SOAP integrations.</p>
+          <div class="skill-tags">
+            <span>OpenAPI</span>
+            <span>SOAP</span>
+            <span>JSON/XML</span>
+          </div>
+        </div>
+
+        <!-- Oracle & SQL -->
+        <div class="skill-card" data-category="database">
+          <div class="skill-header">
+            <div class="skill-icon db-icon">🗄️</div>
+            <span class="skill-level">Advanced</span>
+          </div>
+          <h3 class="skill-title">Oracle / MySQL / PostgreSQL</h3>
+          <p class="skill-desc">Relational schema design, complex query writing, indexing, stored procedures, and performance optimization for financial databases.</p>
+          <div class="skill-tags">
+            <span>PL/SQL</span>
+            <span>Indexing</span>
+            <span>Optimization</span>
+          </div>
+        </div>
+
+        <!-- Docker & DevOps -->
+        <div class="skill-card" data-category="devops">
+          <div class="skill-header">
+            <div class="skill-icon docker-icon">🐳</div>
+            <span class="skill-level">Proficient</span>
+          </div>
+          <h3 class="skill-title">Docker & Version Control</h3>
+          <p class="skill-desc">Containerizing Java applications, multi-stage Docker builds, Git workflow automation, CI/CD pipelines, and environment isolation.</p>
+          <div class="skill-tags">
+            <span>Containers</span>
+            <span>Git / GitHub</span>
+            <span>CI/CD</span>
+          </div>
+        </div>
+
+        <!-- Architecture & Scraping -->
+        <div class="skill-card" data-category="backend">
+          <div class="skill-header">
+            <div class="skill-icon arch-icon">🏛️</div>
+            <span class="skill-level">Expert</span>
+          </div>
+          <h3 class="skill-title">Middleware & Web Automation</h3>
+          <p class="skill-desc">ETL data pipelines, automated scraping tools for financial audit trails, queue management, and batch processing systems.</p>
+          <div class="skill-tags">
+            <span>ETL</span>
+            <span>Batch Scraping</span>
+            <span>Middleware</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline Section -->
+  <section class="section bg-surface" id="experience">
+    <div class="container">
+      <div class="section-tag">03 / Career Journey</div>
+      <h2 class="section-title">Professional Experience</h2>
+      <p class="section-subtitle">11+ years powering mission-critical systems for industry leaders in retail, government, and microfinance.</p>
+
+      <div class="timeline">
+        <!-- Royal Cyber -->
+        <div class="timeline-card">
+          <div class="timeline-side">
+            <span class="timeline-date">2022 — 2025</span>
+            <span class="badge badge-accent">Current Role</span>
+            <div class="company-name">Royal Cyber LLC</div>
+            <div class="company-location">Global IT Consultancy</div>
+          </div>
+          <div class="timeline-content">
+            <h3 class="role-title">Senior Software Engineer</h3>
+            <p class="role-summary">Lead key backend extensions and architectural customizations for global enterprise clients running SAP Commerce Cloud.</p>
+            <ul class="role-highlights">
+              <li>Engineered custom SAP Commerce Cloud extensions, custom item types, and Backoffice integrations for enterprise e-commerce platforms.</li>
+              <li>Optimized catalog indexing and Solr search queries, resulting in measurable improvements in product search response times.</li>
+              <li>Architected seamless REST integrations with third-party payment gateways, CRM engines, and ERP backend infrastructure.</li>
+              <li>Tuned application caching strategies and database queries to handle peak seasonal transaction loads smoothly.</li>
+            </ul>
+            <div class="role-tech-pills">
+              <span>SAP Commerce Cloud</span>
+              <span>Java 17</span>
+              <span>Spring MVC</span>
+              <span>Solr</span>
+              <span>REST APIs</span>
+              <span>Backoffice</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRAL -->
+        <div class="timeline-card">
+          <div class="timeline-side">
+            <span class="timeline-date">2021 — 2022</span>
+            <div class="company-name">PRAL</div>
+            <div class="company-location">Pakistan Revenue Automation Ltd.</div>
+          </div>
+          <div class="timeline-content">
+            <h3 class="role-title">Senior Software Engineer</h3>
+            <p class="role-summary">Designed scalable web interfaces and backend services for nationwide tax and revenue management systems.</p>
+            <ul class="role-highlights">
+              <li>Developed responsive Java JSF / PrimeFaces web components powering critical public revenue management workflows.</li>
+              <li>Built lightweight Spring Boot REST APIs facilitating secure inter-departmental data exchange across federal platforms.</li>
+              <li>Refactored legacy database queries and optimized Oracle database interaction layer for high availability.</li>
+            </ul>
+            <div class="role-tech-pills">
+              <span>Spring Boot</span>
+              <span>PrimeFaces</span>
+              <span>Java EE</span>
+              <span>Oracle DB</span>
+              <span>REST Services</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HBL Microfinance Bank -->
+        <div class="timeline-card">
+          <div class="timeline-side">
+            <span class="timeline-date">2014 — 2021</span>
+            <span class="badge badge-subtle">7 Years Service</span>
+            <div class="company-name">HBL Microfinance Bank</div>
+            <div class="company-location">Core Financial Institution</div>
+          </div>
+          <div class="timeline-content">
+            <h3 class="role-title">Principal Software Engineer</h3>
+            <p class="role-summary">Spearheaded middleware architecture, banking integrations, and automated data pipelines supporting nationwide branch operations.</p>
+            <ul class="role-highlights">
+              <li>Architected resilient REST and SOAP middleware services connecting core banking engines to external financial switches.</li>
+              <li>Developed custom Java-based automated web scraping & data extraction pipelines to streamline financial compliance and audit verification.</li>
+              <li>Designed high-throughput ETL data processing workflows to handle daily batch financial reconciliation for thousands of daily accounts.</li>
+              <li>Mentored junior engineers and conducted code reviews enforcing strict security and performance standards.</li>
+            </ul>
+            <div class="role-tech-pills">
+              <span>Core Banking</span>
+              <span>Java Middleware</span>
+              <span>SOAP / REST</span>
+              <span>Data Scraping</span>
+              <span>ETL Pipelines</span>
+              <span>Oracle / SQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture & Case Studies Section -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-tag">04 / Enterprise Systems</div>
+      <h2 class="section-title">Architecture Case Studies</h2>
+      <p class="section-subtitle">A spotlight on high-impact enterprise solutions architected and delivered by Mohsin.</p>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="project-tag">Omnichannel E-Commerce</span>
+            <div class="project-icon">🛒</div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">SAP Commerce Cloud Enterprise Engine</h3>
+            <p class="project-desc">Highly scalable e-commerce backend customization supporting multi-catalog management, custom checkout flows, and automated ERP sync.</p>
+            <div class="project-features">
+              <span>• Impex Data Orchestration</span>
+              <span>• Custom Solr Facet Indexing</span>
+              <span>• Payment Gateway Integration</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn btn-sm btn-outline-gold" onclick="openProjectModal('sap')">View Architecture Spec →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="project-tag">Fintech & Banking</span>
+            <div class="project-icon">🏛️</div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Core Banking Integration Middleware</h3>
+            <p class="project-desc">High-throughput REST/SOAP API hub bridging legacy core banking engines with modern digital payment gateways and audit scraping tools.</p>
+            <div class="project-features">
+              <span>• High-Concurrency Queueing</span>
+              <span>• Java Automated Scraping Pipelines</span>
+              <span>• Reconciled ETL Processing</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn btn-sm btn-outline-gold" onclick="openProjectModal('banking')">View Architecture Spec →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <div class="project-banner">
+            <span class="project-tag">Public Sector & Revenue</span>
+            <div class="project-icon">📄</div>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Revenue Automation & Tax Portal Services</h3>
+            <p class="project-desc">Responsive web interfaces & Spring microservices processing public tax filings, automated calculations, and secure database interactions.</p>
+            <div class="project-features">
+              <span>• PrimeFaces / JSF Custom UI</span>
+              <span>• Spring Boot Microservices</span>
+              <span>• Oracle Database Query Tuning</span>
+            </div>
+            <div class="project-footer">
+              <button class="btn btn-sm btn-outline-gold" onclick="openProjectModal('tax')">View Architecture Spec →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section class="section bg-surface" id="education">
+    <div class="container">
+      <div class="section-tag">05 / Academic Background</div>
+      <h2 class="section-title">Education & Qualifications</h2>
+      <p class="section-subtitle">Solid engineering foundations built at leading international & national institutions.</p>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-header">
+            <div class="edu-flag">🇬🇧</div>
+            <span class="edu-years">2011 – 2012</span>
+          </div>
+          <h3 class="edu-degree">Master of Science (M.Sc) in Electronics Engineering</h3>
+          <div class="edu-institution">Manchester Metropolitan University, United Kingdom</div>
+          <p class="edu-desc">Focused on advanced signal processing, embedded systems, digital systems design, and computer engineering methodologies.</p>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-header">
+            <div class="edu-flag">🇵🇰</div>
+            <span class="edu-years">2005 – 2009</span>
+          </div>
+          <h3 class="edu-degree">Bachelor of Science (B.Sc) in Computer System Engineering</h3>
+          <div class="edu-institution">University of Engineering & Technology (UET), Peshawar</div>
+          <p class="edu-desc">Rigorous grounding in computer architecture, object-oriented programming, data structures, algorithms, and database management systems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Quick Connect Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-header">
+          <div class="section-tag">06 / Connect</div>
+          <h2 class="contact-title">Let's Build Something Exceptional</h2>
+          <p class="contact-desc">
+            Open to senior engineering, lead architect, and technical consulting opportunities in <strong>Enterprise Java, SAP Commerce Cloud, and Fintech Architecture</strong>.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-info">
+              <span class="contact-label">Email Address</span>
+              <a href="mailto:engr.mohsin.javaid@gmail.com" class="contact-val">engr.mohsin.javaid@gmail.com</a>
+            </div>
+            <button class="btn-copy" onclick="copyToClipboard('engr.mohsin.javaid@gmail.com', 'Email copied!')" title="Copy Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <div class="contact-info">
+              <span class="contact-label">Direct Phone</span>
+              <a href="tel:+923349227994" class="contact-val">+92 334 922 7994</a>
+            </div>
+            <button class="btn-copy" onclick="copyToClipboard('+923349227994', 'Phone copied!')" title="Copy Phone">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <div class="contact-info">
+              <span class="contact-label">Location & Availability</span>
+              <span class="contact-val">Pakistan (Available for Global Remote)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:engr.mohsin.javaid@gmail.com?subject=Senior%20Software%20Engineer%20Opportunity" class="btn btn-lg btn-primary">
+            <span>Send Direct Mail</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-left">
+        <span class="footer-logo">&lt;MJ/&gt;.DEV</span>
+        <span class="footer-copy">© 2026 Mohsin Javaid. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#about">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Modal Popup -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeProjectModal()">&times;</button>
+      <div class="modal-content" id="modalContent">
+        <!-- Injected via JavaScript -->
+      </div>
     </div>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <span>© 2026 Mohsin Javaid</span>
-  <span>Senior Software Engineer · Pakistan</span>
-</footer>
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Message notification</div>
 
+  <script src="script.js"></script>
 </body>
 </html>
